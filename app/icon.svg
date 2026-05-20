@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Black rounded background -->
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <!-- Lime barbell bar -->
+  <line x1="85" y1="256" x2="427" y2="256" stroke="#a3e635" stroke-width="42" stroke-linecap="round"/>
+  <!-- Left weight plate -->
+  <rect x="64" y="192" width="64" height="128" rx="10" fill="#a3e635"/>
+  <!-- Right weight plate -->
+  <rect x="384" y="192" width="64" height="128" rx="10" fill="#a3e635"/>
+  <!-- Upward trending graph line -->
+  <polyline points="149,341 213,277 277,299 341,213 405,171" stroke="#a3e635" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+</svg>
