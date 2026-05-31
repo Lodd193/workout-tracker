@@ -81,7 +81,11 @@ export async function fetchWeightProgression(exerciseName: string): Promise<Weig
 
 // ============ PERSONAL RECORDS (ALL EXERCISES) ============
 export async function fetchPersonalRecords(): Promise<PersonalRecord[]> {
-  const logs = await fetchAllWorkoutLogs()
+  const allLogs = await fetchAllWorkoutLogs()
+
+  // Personal records are weight-based; cardio rows carry no weight (weight_kg = 0,
+  // duration is stored in the reps column) and would otherwise show up as 0 kg PRs.
+  const logs = allLogs.filter((log) => log.workout_type !== 'cardio')
 
   // Group by exercise
   const exerciseGroups = logs.reduce(

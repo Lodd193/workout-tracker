@@ -221,6 +221,18 @@ describe('fetchPersonalRecords', () => {
     expect(bench.max_weight).toBe(110)
     expect(bench.reps_at_max).toBe(3)
   })
+
+  it('excludes cardio (weightless) rows from the weight-based PR list', async () => {
+    mockData = [
+      log({ exercise_name: 'Bench Press', workout_type: 'chest_upper', weight_kg: 100, reps: 5 }),
+      // cardio: duration in reps, weight_kg 0 -> must not appear as a 0kg PR
+      log({ exercise_name: 'Run', workout_type: 'cardio', weight_kg: 0, reps: 30 }),
+    ]
+    const prs = await fetchPersonalRecords()
+    expect(prs).toHaveLength(1)
+    expect(prs[0].exercise_name).toBe('Bench Press')
+    expect(prs.some((p) => p.exercise_name === 'Run')).toBe(false)
+  })
 })
 
 describe('fetchVolumeProgression', () => {
