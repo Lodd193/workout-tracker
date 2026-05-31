@@ -25,16 +25,16 @@ export default function WeekComparisonCard() {
 
   if (loading) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md h-96 animate-pulse">
-        <div className="h-full bg-slate-700/30 rounded-lg"></div>
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md h-96 animate-pulse">
+        <div className="h-full bg-[#1A1A1A] rounded-lg"></div>
       </div>
     )
   }
 
   if (!comparison) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
-        <p className="text-slate-500 text-center">No week comparison data available</p>
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
+        <p className="text-zinc-600 text-center">No week comparison data available</p>
       </div>
     )
   }
@@ -45,19 +45,19 @@ export default function WeekComparisonCard() {
   }
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-white">Week-over-Week Comparison</h2>
-          <p className="text-slate-400 text-sm mt-1">Track weekly progress and changes</p>
+          <p className="text-zinc-500 text-sm mt-1">Track weekly progress and changes</p>
         </div>
 
         {/* Week Navigator */}
-        <div className="flex items-center gap-2 bg-slate-700/50 rounded-lg p-1">
+        <div className="flex items-center gap-2 bg-[#1A1A1A] rounded-lg p-1">
           <button
             onClick={() => setWeekOffset(weekOffset + 1)}
-            className="px-3 py-1.5 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-600 transition-all"
+            className="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-500 hover:text-white hover:bg-[#333333] transition-all"
           >
             ←
           </button>
@@ -67,7 +67,7 @@ export default function WeekComparisonCard() {
           <button
             onClick={() => setWeekOffset(Math.max(0, weekOffset - 1))}
             disabled={weekOffset === 0}
-            className="px-3 py-1.5 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-600 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-500 hover:text-white hover:bg-[#333333] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
           >
             →
           </button>
@@ -82,8 +82,8 @@ export default function WeekComparisonCard() {
             {formatDate(comparison.thisWeek.startDate)} - {formatDate(comparison.thisWeek.endDate)}
           </div>
         </div>
-        <div className="text-center p-3 bg-slate-700/30 border border-slate-600 rounded-lg">
-          <div className="text-sm text-slate-400 font-semibold mb-1">Previous Period</div>
+        <div className="text-center p-3 bg-[#1A1A1A] border border-[#333333] rounded-lg">
+          <div className="text-sm text-zinc-500 font-semibold mb-1">Previous Period</div>
           <div className="text-white text-sm">
             {formatDate(comparison.lastWeek.startDate)} - {formatDate(comparison.lastWeek.endDate)}
           </div>
@@ -173,7 +173,7 @@ export default function WeekComparisonCard() {
 
       {/* No data state */}
       {comparison.bestImprovements.length === 0 && comparison.declines.length === 0 && (
-        <div className="text-center py-8 text-slate-500">
+        <div className="text-center py-8 text-zinc-600">
           <p>Not enough data to compare exercises between these weeks</p>
         </div>
       )}
@@ -200,14 +200,14 @@ function MetricCard({
   const isNeutral = change === 0
 
   return (
-    <div className="bg-slate-700/30 rounded-lg p-4">
-      <div className="text-slate-400 text-xs uppercase tracking-wide mb-2">{label}</div>
+    <div className="bg-[#1A1A1A] rounded-lg p-4">
+      <div className="text-zinc-500 text-xs uppercase tracking-wide mb-2">{label}</div>
       <div className="flex items-baseline gap-2 mb-1">
         <div className="text-white text-xl font-bold">{current}</div>
-        <div className="text-slate-500 text-sm">vs {previous}</div>
+        <div className="text-zinc-600 text-sm">vs {previous}</div>
       </div>
       <div className={`text-sm font-medium flex items-center gap-1 ${
-        isNeutral ? 'text-slate-400' : isPositive ? 'text-emerald-400' : 'text-red-400'
+        isNeutral ? 'text-zinc-500' : isPositive ? 'text-emerald-400' : 'text-red-400'
       }`}>
         {!isNeutral && (
           <span>{isPositive ? '↗' : '↘'}</span>

@@ -102,7 +102,7 @@ function GoalProgressCard({
     'ahead': 'from-emerald-500 to-green-500',
     'on-track': 'from-sky-500 to-indigo-500',
     'behind': 'from-orange-500 to-red-500',
-    'unknown': 'from-slate-500 to-slate-600',
+    'unknown': 'from-zinc-600 to-zinc-700',
   }
 
   const statusLabels = {

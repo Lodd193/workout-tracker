@@ -97,7 +97,7 @@ export default function CreateExerciseModal({ isOpen, onClose, onCreated }: Crea
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-slideIn"
+        className="bg-[#111111] border border-[#222222] rounded-2xl max-w-md w-full p-6 shadow-2xl animate-slideIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -115,13 +115,13 @@ export default function CreateExerciseModal({ isOpen, onClose, onCreated }: Crea
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Create Exercise</h2>
-              <p className="text-sm text-slate-400">Add a custom exercise</p>
+              <p className="text-sm text-zinc-500">Add a custom exercise</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-[#1A1A1A] hover:bg-[#222222] text-zinc-500 hover:text-white transition-all flex items-center justify-center"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -131,7 +131,7 @@ export default function CreateExerciseModal({ isOpen, onClose, onCreated }: Crea
 
         {/* Exercise Name Input */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-slate-300 mb-2">Exercise Name</label>
+          <label className="block text-sm font-semibold text-zinc-300 mb-2">Exercise Name</label>
           <input
             type="text"
             value={exerciseName}
@@ -142,17 +142,17 @@ export default function CreateExerciseModal({ isOpen, onClose, onCreated }: Crea
             onKeyPress={handleKeyPress}
             placeholder="e.g., Cable Lateral Raise"
             autoFocus
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+            className="w-full bg-[#1A1A1A] border border-[#222222] rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all"
           />
         </div>
 
         {/* Category Select */}
         <div className="mb-6">
-          <label className="block text-sm font-semibold text-slate-300 mb-2">Category</label>
+          <label className="block text-sm font-semibold text-zinc-300 mb-2">Category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as ExerciseCategory)}
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all appearance-none cursor-pointer"
+            className="w-full bg-[#1A1A1A] border border-[#222222] rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all appearance-none cursor-pointer"
             style={{
               backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
               backgroundRepeat: 'no-repeat',
@@ -175,7 +175,7 @@ export default function CreateExerciseModal({ isOpen, onClose, onCreated }: Crea
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-3 rounded-lg bg-slate-700 text-white font-semibold hover:bg-slate-600 transition-all"
+            className="flex-1 px-4 py-3 rounded-lg bg-[#222222] text-white font-semibold hover:bg-[#333333] transition-all"
           >
             Cancel
           </button>

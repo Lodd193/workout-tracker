@@ -22,8 +22,8 @@ export default function CategoryFilter({ selectedCategory, onSelectCategory }: C
             className={`px-5 py-3 rounded-lg text-base font-semibold transition-all duration-200 flex-shrink-0
                        ${
                          isActive
-                           ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 scale-105'
-                           : 'bg-slate-700/50 text-slate-300 hover:bg-slate-700 hover:text-white'
+                           ? 'bg-lime-400 text-black shadow-lg shadow-lime-400/20 scale-105'
+                           : 'bg-[#1A1A1A] text-zinc-300 hover:bg-[#222222] hover:text-white border border-[#222222]'
                        }`}
           >
             {label}

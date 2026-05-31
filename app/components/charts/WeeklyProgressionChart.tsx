@@ -45,9 +45,9 @@ export default function WeeklyProgressionChart({
 
   if (data.length === 0) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur-md text-center">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 backdrop-blur-md text-center">
         <h3 className="text-white font-semibold mb-2">Week-over-Week Progression</h3>
-        <p className="text-slate-400 text-sm">No data available for this exercise</p>
+        <p className="text-zinc-500 text-sm">No data available for this exercise</p>
       </div>
     )
   }
@@ -72,7 +72,7 @@ export default function WeeklyProgressionChart({
   }))
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
@@ -84,19 +84,19 @@ export default function WeeklyProgressionChart({
           </div>
           <div>
             <h2 className="text-xl font-bold text-white">Week-over-Week Progression</h2>
-            <p className="text-slate-400 text-sm">Track your weekly improvements</p>
+            <p className="text-zinc-500 text-sm">Track your weekly improvements</p>
           </div>
         </div>
 
         <div className="flex gap-3">
           {/* Metric Toggle */}
-          <div className="flex bg-slate-700/50 rounded-lg p-1">
+          <div className="flex bg-[#1A1A1A] rounded-lg p-1">
             <button
               onClick={() => setMetric('volume')}
               className={`px-3 py-1.5 rounded text-sm font-medium transition-all ${
                 metric === 'volume'
                   ? 'bg-purple-500 text-white'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-zinc-500 hover:text-white'
               }`}
             >
               Volume
@@ -106,7 +106,7 @@ export default function WeeklyProgressionChart({
               className={`px-3 py-1.5 rounded text-sm font-medium transition-all ${
                 metric === 'weight'
                   ? 'bg-purple-500 text-white'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-zinc-500 hover:text-white'
               }`}
             >
               Max Weight
@@ -117,7 +117,7 @@ export default function WeeklyProgressionChart({
           <select
             value={selectedExercise}
             onChange={(e) => onExerciseChange(e.target.value)}
-            className="bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
           >
             {exercises.map((exercise) => (
               <option key={exercise} value={exercise}>
@@ -132,15 +132,15 @@ export default function WeeklyProgressionChart({
       <div className="flex flex-wrap gap-4 mb-4 text-sm">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-emerald-500"></div>
-          <span className="text-slate-300">Improving (+5%)</span>
+          <span className="text-zinc-300">Improving (+5%)</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-amber-500"></div>
-          <span className="text-slate-300">Plateau (±5%)</span>
+          <span className="text-zinc-300">Plateau (±5%)</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-red-500"></div>
-          <span className="text-slate-300">Declining (-5%)</span>
+          <span className="text-zinc-300">Declining (-5%)</span>
         </div>
       </div>
 
@@ -182,13 +182,13 @@ export default function WeeklyProgressionChart({
                       {metric === 'volume' ? 'Total Volume:' : 'Max Weight:'}{' '}
                       {metric === 'volume' ? `${value}kg` : formatWeight(value as number)}
                     </div>
-                    <div className="text-sm text-slate-400">
+                    <div className="text-sm text-zinc-500">
                       Sessions: {week.sessions_count}
                     </div>
-                    <div className="text-sm text-slate-400">
+                    <div className="text-sm text-zinc-500">
                       Total Sets: {week.total_sets}
                     </div>
-                    <div className="text-sm text-slate-300">
+                    <div className="text-sm text-zinc-300">
                       Status:{' '}
                       <span
                         className="font-semibold"
@@ -213,7 +213,7 @@ export default function WeeklyProgressionChart({
       </div>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-700">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#222222]">
         <StatCard label="Avg Volume/Week" value={`${Math.round(data.reduce((sum, w) => sum + w.total_volume, 0) / data.length)}kg`} />
         <StatCard label="Avg Sessions/Week" value={`${(data.reduce((sum, w) => sum + w.sessions_count, 0) / data.length).toFixed(1)}`} />
         <StatCard label="Peak Week" value={data.reduce((max, w) => w.total_volume > max.total_volume ? w : max).week_label} />
@@ -229,8 +229,8 @@ export default function WeeklyProgressionChart({
 
 function StatCard({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="bg-slate-700/30 rounded-lg p-3">
-      <div className="text-slate-400 text-xs mb-1">{label}</div>
+    <div className="bg-[#1A1A1A] rounded-lg p-3">
+      <div className="text-zinc-500 text-xs mb-1">{label}</div>
       <div className="text-white font-bold" style={color ? { color } : {}}>
         {value}
       </div>

@@ -66,14 +66,14 @@ export default function AlertDialog({
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-700 animate-slideIn">
+      <div className="bg-[#111111] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#222222] animate-slideIn">
         <div className="flex items-start gap-4 mb-4">
           <div className={`w-10 h-10 ${config.iconBg} rounded-full flex items-center justify-center flex-shrink-0 ${config.iconColor}`}>
             {config.icon}
           </div>
           <div>
             <h3 className="text-xl font-bold text-white mb-1">{title}</h3>
-            <p className="text-slate-300">{message}</p>
+            <p className="text-zinc-300">{message}</p>
           </div>
         </div>
 

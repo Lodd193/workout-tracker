@@ -30,14 +30,14 @@ export default function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-700 animate-slideIn">
+      <div className="bg-[#111111] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#222222] animate-slideIn">
         <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-        <p className="text-slate-300 mb-6">{message}</p>
+        <p className="text-zinc-300 mb-6">{message}</p>
 
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 bg-slate-700 hover:bg-slate-600 text-white px-4 py-3 rounded-xl font-semibold transition-all duration-200"
+            className="flex-1 bg-[#1A1A1A] hover:bg-[#222222] text-zinc-300 hover:text-white border border-[#333333] px-4 py-3 rounded-xl font-semibold transition-all duration-200"
           >
             {cancelText}
           </button>

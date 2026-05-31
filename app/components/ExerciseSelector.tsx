@@ -87,19 +87,19 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
       onClick={onClose}
     >
       <div
-        className="bg-gradient-to-br from-slate-900 to-slate-800 w-full max-w-2xl
+        className="bg-[#111111] w-full max-w-2xl
                    sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[95vh] flex flex-col
-                   border border-slate-700 animate-slideUp"
+                   border border-[#222222] animate-slideUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 pt-6 border-b border-slate-700">
+        <div className="p-4 pt-6 border-b border-[#222222]">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xl font-bold text-white">Select Exercise</h2>
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-lg bg-slate-700/50 hover:bg-slate-700
-                         text-slate-400 hover:text-white transition-all duration-200
+              className="w-10 h-10 rounded-lg bg-[#1A1A1A] hover:bg-[#222222]
+                         text-zinc-500 hover:text-white transition-all duration-200
                          flex items-center justify-center"
               aria-label="Close"
             >
@@ -112,7 +112,7 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
           {/* Search Bar */}
           <div className="relative">
             <svg
-              className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"
+              className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-zinc-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -129,9 +129,9 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
               placeholder="Search exercises..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-800/50 border border-slate-600 rounded-xl pl-10 pr-4 py-2.5
-                         text-white placeholder:text-slate-500
-                         focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent
+              className="w-full bg-[#1A1A1A] border border-[#333333] rounded-xl pl-10 pr-4 py-2.5
+                         text-white placeholder:text-zinc-600
+                         focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent
                          transition-all duration-200"
               autoFocus
             />
@@ -140,7 +140,7 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
                 onClick={() => setSearchTerm('')}
                 aria-label="Clear search"
                 className="absolute right-3 top-1/2 transform -translate-y-1/2
-                           text-slate-400 hover:text-white transition-colors"
+                           text-zinc-500 hover:text-white transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -151,7 +151,7 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
         </div>
 
         {/* Category Filter */}
-        <div className="px-4 py-4 border-b border-slate-700">
+        <div className="px-4 py-4 border-b border-[#222222]">
           <CategoryFilter selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
         </div>
 
@@ -161,7 +161,7 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
           <button
             onClick={() => setShowCreateModal(true)}
             className="w-full bg-gradient-to-r from-purple-500/10 to-pink-500/10 hover:from-purple-500/20 hover:to-pink-500/20
-                       border border-purple-500/30 hover:border-purple-500/50 rounded-lg p-3 transition-all duration-200
+                       border border-lime-400/30 hover:border-lime-400/40 rounded-lg p-3 transition-all duration-200
                        flex items-center gap-3 group mb-3"
           >
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
@@ -170,17 +170,17 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
               </svg>
             </div>
             <div className="flex-1 text-left">
-              <p className="text-purple-300 font-medium group-hover:text-purple-200 transition-colors">
+              <p className="text-lime-300 font-medium group-hover:text-lime-200 transition-colors">
                 Create New Exercise
               </p>
-              <p className="text-slate-500 text-sm">Add a custom exercise to your library</p>
+              <p className="text-zinc-600 text-sm">Add a custom exercise to your library</p>
             </div>
           </button>
 
           {filteredExercises.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-slate-400 text-lg">No exercises found</p>
-              <p className="text-slate-500 text-sm mt-2">Try adjusting your search or category filter</p>
+              <p className="text-zinc-500 text-lg">No exercises found</p>
+              <p className="text-zinc-600 text-sm mt-2">Try adjusting your search or category filter</p>
             </div>
           ) : (
             filteredExercises.map((exercise) => {
@@ -189,8 +189,8 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
                 <button
                   key={exercise.id}
                   onClick={() => handleSelectExercise(exercise)}
-                  className="w-full bg-slate-800/40 hover:bg-slate-800/70 border border-slate-700
-                             hover:border-slate-600 rounded-lg p-3 transition-all duration-200
+                  className="w-full bg-[#1A1A1A]/40 hover:bg-[#1A1A1A]/70 border border-[#222222]
+                             hover:border-[#333333] rounded-lg p-3 transition-all duration-200
                              flex items-center gap-3 group"
                 >
                   <div
@@ -199,19 +199,19 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
                   />
                   <div className="flex-1 text-left">
                     <div className="flex items-center gap-2">
-                      <p className="text-white font-medium group-hover:text-emerald-400 transition-colors">
+                      <p className="text-white font-medium group-hover:text-lime-400 transition-colors">
                         {exercise.name}
                       </p>
                       {exercise.isCustom && (
-                        <span className="px-1.5 py-0.5 text-xs font-medium bg-purple-500/20 text-purple-300 rounded">
+                        <span className="px-1.5 py-0.5 text-xs font-medium bg-lime-400/20 text-lime-300 rounded">
                           Custom
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-500 text-sm">{exercise.categoryLabel}</p>
+                    <p className="text-zinc-600 text-sm">{exercise.categoryLabel}</p>
                   </div>
                   <svg
-                    className="w-5 h-5 text-slate-600 group-hover:text-emerald-400
+                    className="w-5 h-5 text-zinc-600 group-hover:text-lime-400
                                group-hover:translate-x-1 transition-all"
                     fill="none"
                     stroke="currentColor"
@@ -226,11 +226,11 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
         </div>
 
         {/* Footer */}
-        <div className="p-3 border-t border-slate-700 bg-slate-900/50">
-          <p className="text-slate-400 text-xs text-center">
+        <div className="p-3 border-t border-[#222222] bg-[#1A1A1A]">
+          <p className="text-zinc-500 text-xs text-center">
             Showing {filteredExercises.length} of {allExercises.length} exercises
             {customExercises.length > 0 && (
-              <span className="text-purple-400"> ({customExercises.length} custom)</span>
+              <span className="text-lime-400"> ({customExercises.length} custom)</span>
             )}
           </p>
         </div>

@@ -25,12 +25,12 @@ export default function EmptyState({
   secondaryAction,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 px-4 text-center bg-slate-800/30 rounded-2xl border border-slate-700/50 backdrop-blur-sm">
-      <div className="w-16 h-16 mx-auto text-slate-600 mb-4 flex items-center justify-center">
+    <div className="flex flex-col items-center justify-center py-12 px-4 text-center bg-[#111111] rounded-2xl border border-[#222222]">
+      <div className="w-16 h-16 mx-auto text-zinc-600 mb-4 flex items-center justify-center">
         {icon}
       </div>
-      <h3 className="text-lg font-semibold text-slate-300 mb-2">{title}</h3>
-      <p className="text-sm text-slate-500 max-w-sm mb-6">{description}</p>
+      <h3 className="text-lg font-semibold text-zinc-300 mb-2">{title}</h3>
+      <p className="text-sm text-zinc-500 max-w-sm mb-6">{description}</p>
       {(action || secondaryAction) && (
         <div className="flex flex-col sm:flex-row gap-3">
           {action && (
@@ -38,8 +38,8 @@ export default function EmptyState({
               onClick={action.onClick}
               className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200 hover:scale-105 active:scale-95 ${
                 action.variant === 'secondary'
-                  ? 'bg-slate-700 hover:bg-slate-600 text-white'
-                  : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25 hover:from-emerald-400 hover:to-cyan-400'
+                  ? 'bg-[#1A1A1A] hover:bg-[#222222] text-zinc-300 hover:text-white border border-[#333333]'
+                  : 'bg-lime-400 text-black shadow-lg shadow-lime-400/20 hover:bg-lime-300'
               }`}
             >
               {action.label}
@@ -48,7 +48,7 @@ export default function EmptyState({
           {secondaryAction && (
             <button
               onClick={secondaryAction.onClick}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-slate-700 hover:bg-slate-600 text-white transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-[#1A1A1A] hover:bg-[#222222] text-zinc-300 hover:text-white border border-[#333333] transition-all duration-200"
             >
               {secondaryAction.label}
             </button>

@@ -30,8 +30,8 @@ export default function CardioInput({ duration, onDurationChange }: CardioInputP
   }
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
-      <label className="block text-sm font-semibold text-slate-300 uppercase tracking-wide mb-2">
+    <div className="bg-[#111111] border border-[#222222] rounded-xl p-4">
+      <label className="block text-sm font-semibold text-zinc-300 uppercase tracking-wide mb-2">
         Duration
       </label>
       <div className="flex items-center gap-3">
@@ -44,13 +44,13 @@ export default function CardioInput({ duration, onDurationChange }: CardioInputP
           onChange={(e) => handleDurationChange(e.target.value)}
           placeholder="0"
           title="Duration in minutes (1-9999)"
-          className={`flex-1 bg-slate-800 border rounded-lg px-4 py-3 text-white text-center text-lg font-semibold focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
+          className={`flex-1 bg-[#1A1A1A] border rounded-lg px-4 py-3 text-white text-center text-lg font-semibold focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
             error
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-slate-600 focus:ring-sky-500'
+              : 'border-[#222222] focus:ring-sky-500'
           }`}
         />
-        <span className="text-slate-400 font-medium">minutes</span>
+        <span className="text-zinc-500 font-medium">minutes</span>
       </div>
 
       {error && (

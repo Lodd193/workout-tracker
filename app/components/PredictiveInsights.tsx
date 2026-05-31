@@ -43,15 +43,15 @@ export default function PredictiveInsights() {
 
   if (!hasAnyData) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur-md text-center">
-        <div className="w-16 h-16 mx-auto mb-4 bg-slate-700/50 rounded-full flex items-center justify-center">
-          <svg className="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 backdrop-blur-md text-center">
+        <div className="w-16 h-16 mx-auto mb-4 bg-[#1A1A1A] rounded-full flex items-center justify-center">
+          <svg className="w-8 h-8 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
           </svg>
         </div>
         <h3 className="text-lg font-semibold text-white mb-2">Insufficient Data for Predictions</h3>
-        <p className="text-slate-400 text-sm">
+        <p className="text-zinc-500 text-sm">
           Log more workouts to unlock AI-powered insights and predictions
         </p>
       </div>
@@ -62,7 +62,7 @@ export default function PredictiveInsights() {
     <div className="space-y-6">
       {/* PR Predictions */}
       {prPredictions.length > 0 && (
-        <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+        <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@ export default function PredictiveInsights() {
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">PR Predictions</h2>
-              <p className="text-slate-400 text-sm">Projected personal records in the next 30 days</p>
+              <p className="text-zinc-500 text-sm">Projected personal records in the next 30 days</p>
             </div>
           </div>
 
@@ -86,7 +86,7 @@ export default function PredictiveInsights() {
 
       {/* Plateau Alerts */}
       {plateauAlerts.length > 0 && (
-        <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+        <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,7 +96,7 @@ export default function PredictiveInsights() {
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Plateau Alerts</h2>
-              <p className="text-slate-400 text-sm">Exercises showing no recent progress</p>
+              <p className="text-zinc-500 text-sm">Exercises showing no recent progress</p>
             </div>
           </div>
 
@@ -110,7 +110,7 @@ export default function PredictiveInsights() {
 
       {/* Milestone Predictions */}
       {milestones.length > 0 && (
-        <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+        <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,7 +120,7 @@ export default function PredictiveInsights() {
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Upcoming Milestones</h2>
-              <p className="text-slate-400 text-sm">Major weight targets you're approaching</p>
+              <p className="text-zinc-500 text-sm">Major weight targets you're approaching</p>
             </div>
           </div>
 
@@ -146,7 +146,7 @@ function PRPredictionCard({
   const confidenceColors = {
     high: 'from-emerald-500 to-green-500',
     medium: 'from-yellow-500 to-orange-500',
-    low: 'from-slate-500 to-slate-600',
+    low: 'from-zinc-600 to-zinc-700',
   }
 
   const confidenceLabels = {
@@ -158,7 +158,7 @@ function PRPredictionCard({
   const gain = prediction.predicted_pr - prediction.current_pr
 
   return (
-    <div className="bg-slate-700/40 border border-slate-600 rounded-xl p-4 hover:border-slate-500 transition-all">
+    <div className="bg-[#222222]/40 border border-[#333333] rounded-xl p-4 hover:border-[#333333] transition-all">
       <div className="flex items-start justify-between mb-3">
         <h4 className="text-white font-semibold text-sm">{prediction.exercise_name}</h4>
         <span className={`px-2 py-0.5 rounded-full bg-gradient-to-r ${confidenceColors[prediction.confidence]}
@@ -169,17 +169,17 @@ function PRPredictionCard({
 
       <div className="space-y-2">
         <div className="flex items-baseline gap-2">
-          <span className="text-2xl font-bold text-emerald-400">{formatWeight(prediction.predicted_pr)}</span>
-          <span className="text-slate-400 text-sm">
+          <span className="text-2xl font-bold text-lime-400">{formatWeight(prediction.predicted_pr)}</span>
+          <span className="text-zinc-500 text-sm">
             (+{formatWeight(gain)})
           </span>
         </div>
 
-        <div className="text-xs text-slate-400">
+        <div className="text-xs text-zinc-500">
           Current PR: <span className="text-white font-semibold">{formatWeight(prediction.current_pr)}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 text-xs text-zinc-500">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -193,7 +193,7 @@ function PRPredictionCard({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 text-xs text-zinc-500">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -232,11 +232,11 @@ function PlateauAlertCard({
           <span className="text-xl">{severityIcons[alert.severity]}</span>
           <h4 className="text-white font-semibold">{alert.exercise_name}</h4>
         </div>
-        <span className="text-slate-400 text-sm">{alert.days_since_progress} days</span>
+        <span className="text-zinc-500 text-sm">{alert.days_since_progress} days</span>
       </div>
 
       <div className="space-y-2 text-sm">
-        <div className="text-slate-300">
+        <div className="text-zinc-300">
           Last PR: <span className="text-white font-semibold">{formatWeight(alert.last_pr_weight)}</span>
           {' '}on{' '}
           {new Date(alert.last_pr_date).toLocaleDateString('en-US', {
@@ -245,7 +245,7 @@ function PlateauAlertCard({
           })}
         </div>
 
-        <div className="text-slate-300 bg-slate-700/50 rounded-lg p-3">
+        <div className="text-zinc-300 bg-[#1A1A1A] rounded-lg p-3">
           <span className="font-semibold text-white">💡 Recommendation:</span>
           <p className="mt-1">{alert.recommendation}</p>
         </div>
@@ -267,7 +267,7 @@ function MilestoneCard({
   const progress = (milestone.current_weight / milestone.milestone_weight) * 100
 
   return (
-    <div className="bg-slate-700/40 border border-slate-600 rounded-xl p-4 hover:border-cyan-500 transition-all">
+    <div className="bg-[#222222]/40 border border-[#333333] rounded-xl p-4 hover:border-lime-400/40 transition-all">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
@@ -275,20 +275,20 @@ function MilestoneCard({
           </div>
           <div>
             <h4 className="text-white font-semibold text-sm">{milestone.exercise_name}</h4>
-            <p className="text-cyan-400 font-bold">{formatWeight(milestone.milestone_weight)} Milestone</p>
+            <p className="text-lime-400 font-bold">{formatWeight(milestone.milestone_weight)} Milestone</p>
           </div>
         </div>
       </div>
 
       {/* Progress Bar */}
       <div className="mb-3">
-        <div className="h-2 bg-slate-700/50 rounded-full overflow-hidden">
+        <div className="h-2 bg-[#1A1A1A] rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500"
             style={{ width: `${Math.min(progress, 100)}%` }}
           />
         </div>
-        <div className="flex justify-between text-xs text-slate-400 mt-1">
+        <div className="flex justify-between text-xs text-zinc-500 mt-1">
           <span>{formatWeight(milestone.current_weight)}</span>
           <span>{progress.toFixed(0)}%</span>
           <span>{formatWeight(milestone.milestone_weight)}</span>
@@ -297,11 +297,11 @@ function MilestoneCard({
 
       {milestone.estimated_date && milestone.weeks_remaining && (
         <div className="flex items-center justify-between text-sm">
-          <div className="text-slate-400">
+          <div className="text-zinc-500">
             <span className="text-white font-semibold">{milestone.weeks_remaining}</span>{' '}
             {milestone.weeks_remaining === 1 ? 'week' : 'weeks'} away
           </div>
-          <div className="text-slate-400">
+          <div className="text-zinc-500">
             {new Date(milestone.estimated_date).toLocaleDateString('en-US', {
               month: 'short',
               year: 'numeric'

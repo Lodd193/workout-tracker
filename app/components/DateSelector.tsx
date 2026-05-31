@@ -85,7 +85,7 @@ export default function DateSelector({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-slate-300 uppercase tracking-wide">
+      <label className="block text-sm font-semibold text-zinc-300 uppercase tracking-wide">
         Date
       </label>
 
@@ -96,7 +96,7 @@ export default function DateSelector({
               key={preset.label}
               type="button"
               onClick={() => setPresetDate(preset.daysOffset)}
-              className="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-700 text-slate-300 hover:bg-slate-600 hover:text-white transition-all"
+              className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#1A1A1A] text-zinc-300 hover:bg-[#222222] hover:text-white border border-[#222222] transition-all"
             >
               {preset.label}
             </button>
@@ -110,10 +110,10 @@ export default function DateSelector({
         onChange={(e) => handleDateChange(e.target.value)}
         max={maxDate}
         title={`Workout date (cannot be in the future${maxDaysInPast ? ` or more than ${maxDaysInPast} days ago` : ''})`}
-        className={`w-full bg-slate-800/50 border rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 backdrop-blur-sm ${
+        className={`w-full bg-[#1A1A1A] border rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 ${
           error
             ? 'border-red-500 focus:ring-red-500'
-            : 'border-slate-700 focus:ring-emerald-500'
+            : 'border-[#222222] focus:ring-lime-400'
         }`}
       />
 

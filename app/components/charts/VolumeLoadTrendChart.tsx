@@ -43,9 +43,9 @@ export default function VolumeLoadTrendChart({
 
   if (data.length === 0) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur-md text-center">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 backdrop-blur-md text-center">
         <h3 className="text-white font-semibold mb-2">Volume Load Trends</h3>
-        <p className="text-slate-400 text-sm">No data available for this exercise</p>
+        <p className="text-zinc-500 text-sm">No data available for this exercise</p>
       </div>
     )
   }
@@ -59,7 +59,7 @@ export default function VolumeLoadTrendChart({
   const trendColor = trend === 'Increasing' ? '#10b981' : trend === 'Decreasing' ? '#ef4444' : '#f59e0b'
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export default function VolumeLoadTrendChart({
           </div>
           <div>
             <h2 className="text-xl font-bold text-white">Volume Load Trends</h2>
-            <p className="text-slate-400 text-sm">Total volume (weight × reps) over time</p>
+            <p className="text-zinc-500 text-sm">Total volume (weight × reps) over time</p>
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default function VolumeLoadTrendChart({
           <select
             value={daysBack}
             onChange={(e) => setDaysBack(Number(e.target.value))}
-            className="bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
           >
             <option value={30}>Last 30 Days</option>
             <option value={60}>Last 60 Days</option>
@@ -91,7 +91,7 @@ export default function VolumeLoadTrendChart({
           <select
             value={selectedExercise}
             onChange={(e) => onExerciseChange(e.target.value)}
-            className="bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
           >
             {exercises.map((exercise) => (
               <option key={exercise} value={exercise}>
@@ -143,8 +143,8 @@ export default function VolumeLoadTrendChart({
                 return [
                   <div key="tooltip" className="space-y-1">
                     <div className="font-semibold">Total Volume: {value}kg</div>
-                    <div className="text-sm text-slate-400">Sets: {point.total_sets}</div>
-                    <div className="text-sm text-slate-400">Avg Weight: {point.avg_weight}kg</div>
+                    <div className="text-sm text-zinc-500">Sets: {point.total_sets}</div>
+                    <div className="text-sm text-zinc-500">Avg Weight: {point.avg_weight}kg</div>
                   </div>,
                   ''
                 ]
@@ -163,7 +163,7 @@ export default function VolumeLoadTrendChart({
       </div>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-700">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#222222]">
         <StatCard label="Avg Volume/Session" value={`${Math.round(avgVolume)}kg`} />
         <StatCard label="Peak Volume" value={`${Math.round(peakVolume)}kg`} />
         <StatCard label="Recent Avg (7d)" value={`${Math.round(recentAvg)}kg`} />
@@ -175,8 +175,8 @@ export default function VolumeLoadTrendChart({
 
 function StatCard({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="bg-slate-700/30 rounded-lg p-3">
-      <div className="text-slate-400 text-xs mb-1">{label}</div>
+    <div className="bg-[#1A1A1A] rounded-lg p-3">
+      <div className="text-zinc-500 text-xs mb-1">{label}</div>
       <div className="text-white font-bold" style={color ? { color } : {}}>
         {value}
       </div>

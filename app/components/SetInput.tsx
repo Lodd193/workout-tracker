@@ -94,7 +94,7 @@ export default function SetInput({ setNumber, setData, progressionSuggestion, on
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-center gap-1.5">
-        <div className="text-xs text-slate-500 font-medium text-center uppercase tracking-wide">
+        <div className="text-xs text-zinc-500 font-medium text-center uppercase tracking-wide">
           Set {setNumber}
         </div>
         {!meetsTarget && setData.weight && setData.reps && progressionSuggestion && (
@@ -128,18 +128,18 @@ export default function SetInput({ setNumber, setData, progressionSuggestion, on
           value={displayWeight}
           onChange={(e) => handleWeightChange(e.target.value)}
           title={`Weight (0-${weightLimitDisplay}${weightUnit})${!meetsTarget ? ' - Below progression target!' : ''}`}
-          className={`w-full bg-slate-900/50 border rounded-lg px-2 py-2.5
+          className={`w-full bg-[#1A1A1A] border rounded-lg px-2 py-2.5
                      text-white text-center text-sm font-medium
                      focus:outline-none focus:ring-2 focus:border-transparent
-                     placeholder:text-slate-600 transition-all duration-200
-                     hover:border-slate-500 focus:scale-105 ${
+                     placeholder:text-zinc-600 transition-all duration-200
+                     hover:border-[#333333] focus:scale-105 ${
                        weightError
                          ? 'border-red-500 focus:ring-red-500'
                          : exceedsTarget
-                         ? 'border-emerald-500 focus:ring-emerald-500'
+                         ? 'border-lime-400 focus:ring-lime-400'
                          : !meetsTarget
                          ? 'border-red-500 focus:ring-red-500/50'
-                         : 'border-slate-600 focus:ring-emerald-500'
+                         : 'border-[#222222] focus:ring-lime-400'
                      }`}
         />
         {weightError && (
@@ -156,18 +156,18 @@ export default function SetInput({ setNumber, setData, progressionSuggestion, on
           value={setData.reps}
           onChange={(e) => handleRepsChange(e.target.value)}
           title={`Reps (1-999, whole numbers)${!meetsTarget ? ' - Below progression target!' : ''}`}
-          className={`w-full bg-slate-900/50 border rounded-lg px-2 py-2.5
+          className={`w-full bg-[#1A1A1A] border rounded-lg px-2 py-2.5
                      text-white text-center text-sm font-medium
                      focus:outline-none focus:ring-2 focus:border-transparent
-                     placeholder:text-slate-600 transition-all duration-200
-                     hover:border-slate-500 focus:scale-105 ${
+                     placeholder:text-zinc-600 transition-all duration-200
+                     hover:border-[#333333] focus:scale-105 ${
                        repsError
                          ? 'border-red-500 focus:ring-red-500'
                          : exceedsTarget
-                         ? 'border-emerald-500 focus:ring-emerald-500'
+                         ? 'border-lime-400 focus:ring-lime-400'
                          : !meetsTarget
                          ? 'border-red-500 focus:ring-red-500/50'
-                         : 'border-slate-600 focus:ring-emerald-500'
+                         : 'border-[#222222] focus:ring-lime-400'
                      }`}
         />
         {repsError && (

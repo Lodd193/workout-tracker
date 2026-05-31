@@ -53,8 +53,8 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
 
   // Get intensity color
   const getIntensityColor = (intensity: number | null) => {
-    if (intensity === null) return 'bg-slate-700/30'
-    if (intensity === 0) return 'bg-slate-700/50'
+    if (intensity === null) return 'bg-[#1A1A1A]'
+    if (intensity === 0) return 'bg-[#1A1A1A]'
     if (intensity === 1) return 'bg-emerald-500/30'
     if (intensity === 2) return 'bg-emerald-500/50'
     if (intensity === 3) return 'bg-emerald-500/70'
@@ -62,11 +62,11 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
   }
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
       {/* Header */}
       <div className="mb-6">
         <h2 className="text-xl font-bold text-white">Workout Frequency</h2>
-        <p className="text-slate-400 text-sm mt-1">Your training consistency over the last 12 months</p>
+        <p className="text-zinc-500 text-sm mt-1">Your training consistency over the last 12 months</p>
       </div>
 
       {/* Heatmap */}
@@ -75,7 +75,7 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
           {/* Month Labels */}
           <div className="flex gap-1 mb-2 ml-6">
             {monthLabels.map((month, idx) => (
-              <div key={idx} className="text-xs text-slate-500" style={{ width: '52px' }}>
+              <div key={idx} className="text-xs text-zinc-600" style={{ width: '52px' }}>
                 {month}
               </div>
             ))}
@@ -86,7 +86,7 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
             {/* Day Labels */}
             <div className="flex flex-col gap-1 justify-between">
               {dayLabels.map((day, idx) => (
-                <div key={idx} className="w-4 h-3 text-xs text-slate-500 flex items-center">
+                <div key={idx} className="w-4 h-3 text-xs text-zinc-600 flex items-center">
                   {day}
                 </div>
               ))}
@@ -116,7 +116,7 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
           </div>
 
           {/* Legend */}
-          <div className="flex items-center gap-3 mt-6 text-xs text-slate-400">
+          <div className="flex items-center gap-3 mt-6 text-xs text-zinc-500">
             <span>Less</span>
             <div className="flex gap-1">
               {[0, 1, 2, 3, 4].map((intensity) => (

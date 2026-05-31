@@ -14,8 +14,8 @@ interface State {
 
 function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () => void }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur-md text-center">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-[#111111] border border-[#222222] rounded-2xl p-8 text-center">
         <div className="w-16 h-16 mx-auto mb-6 bg-red-500/20 rounded-full flex items-center justify-center">
           <svg
             className="w-8 h-8 text-red-400"
@@ -32,15 +32,15 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
           </svg>
         </div>
         <h2 className="text-2xl font-bold text-white mb-2">Something went wrong</h2>
-        <p className="text-slate-400 mb-6">
+        <p className="text-zinc-400 mb-6">
           We encountered an unexpected error. Please try refreshing the page.
         </p>
         {error && (
           <details className="text-left mb-6">
-            <summary className="text-sm text-slate-500 cursor-pointer hover:text-slate-400">
+            <summary className="text-sm text-zinc-500 cursor-pointer hover:text-zinc-300">
               Error details
             </summary>
-            <pre className="mt-2 p-3 bg-slate-900/50 rounded-lg text-xs text-red-400 overflow-auto max-h-32">
+            <pre className="mt-2 p-3 bg-[#1A1A1A] rounded-lg text-xs text-red-400 overflow-auto max-h-32">
               {error.message}
             </pre>
           </details>
@@ -48,13 +48,13 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
         <div className="flex gap-3">
           <button
             onClick={onReset}
-            className="flex-1 bg-slate-700 hover:bg-slate-600 text-white px-4 py-3 rounded-xl font-semibold transition-all"
+            className="flex-1 bg-[#1A1A1A] hover:bg-[#222222] text-zinc-300 hover:text-white border border-[#333333] px-4 py-3 rounded-xl font-semibold transition-all"
           >
             Try Again
           </button>
           <button
             onClick={() => window.location.href = '/'}
-            className="flex-1 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-4 py-3 rounded-xl font-semibold shadow-lg shadow-emerald-500/25 hover:from-emerald-400 hover:to-cyan-400 transition-all"
+            className="flex-1 bg-lime-400 text-black px-4 py-3 rounded-xl font-semibold shadow-lg shadow-lime-400/20 hover:bg-lime-300 transition-all"
           >
             Go Home
           </button>

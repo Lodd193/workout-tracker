@@ -75,12 +75,12 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-slideIn">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl max-w-md w-full p-6 shadow-2xl animate-slideIn">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-10 h-10 bg-lime-400 rounded-lg flex items-center justify-center">
+              <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -91,13 +91,13 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Save as Template</h2>
-              <p className="text-sm text-slate-400">Reuse this workout anytime</p>
+              <p className="text-sm text-zinc-500">Reuse this workout anytime</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-[#1A1A1A] hover:bg-[#222222] text-zinc-500 hover:text-white transition-all flex items-center justify-center"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -107,12 +107,12 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
 
         {/* Exercise Preview */}
         <div className="mb-4">
-          <div className="text-sm text-slate-400 mb-2">{exercises.length} exercise{exercises.length !== 1 ? 's' : ''}:</div>
-          <div className="bg-slate-800/50 rounded-lg p-3 max-h-32 overflow-y-auto">
+          <div className="text-sm text-zinc-500 mb-2">{exercises.length} exercise{exercises.length !== 1 ? 's' : ''}:</div>
+          <div className="bg-[#1A1A1A] rounded-lg p-3 max-h-32 overflow-y-auto">
             <div className="space-y-1">
               {exercises.map((ex, idx) => (
-                <div key={ex.id} className="text-sm text-slate-300 flex items-center gap-2">
-                  <span className="text-emerald-400">{idx + 1}.</span>
+                <div key={ex.id} className="text-sm text-zinc-300 flex items-center gap-2">
+                  <span className="text-lime-400">{idx + 1}.</span>
                   {ex.name}
                 </div>
               ))}
@@ -122,7 +122,7 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
 
         {/* Template Name Input */}
         <div className="mb-6">
-          <label className="block text-sm font-semibold text-slate-300 mb-2">Template Name</label>
+          <label className="block text-sm font-semibold text-zinc-300 mb-2">Template Name</label>
           <input
             type="text"
             value={templateName}
@@ -133,7 +133,7 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
             onKeyPress={handleKeyPress}
             placeholder="e.g., Push Day, Pull Day, Leg Day"
             autoFocus
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+            className="w-full bg-[#1A1A1A] border border-[#222222] rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all"
           />
           {error && <p className="text-red-400 text-sm mt-2">{error}</p>}
         </div>
@@ -142,14 +142,14 @@ export default function SaveTemplateModal({ isOpen, onClose, exercises, onSaved 
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-3 rounded-lg bg-slate-700 text-white font-semibold hover:bg-slate-600 transition-all"
+            className="flex-1 px-4 py-3 rounded-lg bg-[#1A1A1A] text-zinc-300 font-semibold hover:bg-[#222222] hover:text-white border border-[#333333] transition-all"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 px-4 py-3 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold hover:from-emerald-400 hover:to-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="flex-1 px-4 py-3 rounded-lg bg-lime-400 text-black font-semibold hover:bg-lime-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           >
             {saving ? 'Saving...' : 'Save Template'}
           </button>

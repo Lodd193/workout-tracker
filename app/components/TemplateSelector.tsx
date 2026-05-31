@@ -69,9 +69,9 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-700">
+        <div className="flex items-center justify-between p-6 border-b border-[#222222]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,7 +85,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Workout Templates</h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-zinc-500">
                 {activeTab === 'premade'
                   ? `${PREMADE_TEMPLATES.length} pre-made routines`
                   : `${customTemplates.length} custom template${customTemplates.length !== 1 ? 's' : ''}`
@@ -96,7 +96,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-[#1A1A1A] hover:bg-[#222222] text-zinc-500 hover:text-white transition-all flex items-center justify-center"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -105,13 +105,13 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-slate-700 px-6">
+        <div className="flex border-b border-[#222222] px-6">
           <button
             onClick={() => setActiveTab('premade')}
             className={`px-4 py-3 font-semibold text-sm transition-all relative ${
               activeTab === 'premade'
-                ? 'text-emerald-400'
-                : 'text-slate-400 hover:text-white'
+                ? 'text-lime-400'
+                : 'text-zinc-500 hover:text-white'
             }`}
           >
             Pre-Made
@@ -123,8 +123,8 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
             onClick={() => setActiveTab('custom')}
             className={`px-4 py-3 font-semibold text-sm transition-all relative ${
               activeTab === 'custom'
-                ? 'text-emerald-400'
-                : 'text-slate-400 hover:text-white'
+                ? 'text-lime-400'
+                : 'text-zinc-500 hover:text-white'
             }`}
           >
             Custom
@@ -139,7 +139,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
           {displayedTemplates.length === 0 ? (
             <div className="text-center py-12">
               <svg
-                className="w-16 h-16 mx-auto text-slate-600 mb-4"
+                className="w-16 h-16 mx-auto text-zinc-600 mb-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -151,8 +151,8 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                 />
               </svg>
-              <p className="text-slate-400 text-lg mb-2">No custom templates yet</p>
-              <p className="text-slate-500 text-sm mb-6">
+              <p className="text-zinc-500 text-lg mb-2">No custom templates yet</p>
+              <p className="text-zinc-600 text-sm mb-6">
                 Create a custom workout routine to use anytime
               </p>
               <button
@@ -171,7 +171,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
               {activeTab === 'custom' && (
                 <button
                   onClick={() => setIsCreateModalOpen(true)}
-                  className="w-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 border-2 border-dashed border-purple-500/50 rounded-xl p-4 hover:from-purple-500/30 hover:to-pink-500/30 hover:border-purple-400 transition-all group"
+                  className="w-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 border-2 border-dashed border-lime-400/40 rounded-xl p-4 hover:from-purple-500/30 hover:to-pink-500/30 hover:border-lime-400 transition-all group"
                 >
                   <div className="flex items-center justify-center gap-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -181,7 +181,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                     </div>
                     <div className="text-left">
                       <h3 className="text-white font-semibold text-lg">Create New Template</h3>
-                      <p className="text-purple-400 text-sm">Build a custom workout routine</p>
+                      <p className="text-lime-400 text-sm">Build a custom workout routine</p>
                     </div>
                   </div>
                 </button>
@@ -192,12 +192,12 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                 return (
                   <div
                     key={template.id}
-                    className="bg-slate-800/60 border border-slate-700 rounded-xl p-4 hover:border-emerald-500/50 transition-all group"
+                    className="bg-[#111111] border border-[#222222] rounded-xl p-4 hover:border-lime-400/40 transition-all group"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
                         <h3 className="text-white font-semibold text-lg mb-1">{template.name}</h3>
-                        <p className="text-slate-400 text-sm">
+                        <p className="text-zinc-500 text-sm">
                           {template.exercises.length} exercise{template.exercises.length !== 1 ? 's' : ''}
                         </p>
                       </div>
@@ -212,7 +212,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                           <>
                             <button
                               onClick={() => handleEdit(template)}
-                              className="px-3 py-2 rounded-lg bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 text-sm font-semibold transition-all"
+                              className="px-3 py-2 rounded-lg bg-lime-400/20 text-lime-400 hover:bg-lime-400/20 text-sm font-semibold transition-all"
                               title="Edit template"
                               aria-label="Edit template"
                             >
@@ -230,7 +230,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                               className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
                                 confirmDelete === template.id
                                   ? 'bg-red-500 text-white'
-                                  : 'bg-slate-700 text-slate-400 hover:bg-red-500/20 hover:text-red-400'
+                                  : 'bg-[#222222] text-zinc-500 hover:bg-red-500/20 hover:text-red-400'
                               }`}
                               title="Delete template"
                               aria-label="Delete template"
@@ -254,11 +254,11 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
                     {/* Exercise List */}
                     <div className="flex flex-wrap gap-2">
                       {template.exercises.map((ex, idx) => {
-                        const gradientColor = CATEGORY_COLORS[ex.category] || 'from-slate-500 to-slate-600'
+                        const gradientColor = CATEGORY_COLORS[ex.category] || 'from-zinc-600 to-zinc-700'
                         return (
                           <div
                             key={idx}
-                            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r ${gradientColor} bg-opacity-20 border border-slate-600`}
+                            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r ${gradientColor} bg-opacity-20 border border-[#333333]`}
                           >
                             <span className="text-xs font-bold text-white opacity-60">{idx + 1}</span>
                             <span className="text-xs text-white font-medium">{ex.name}</span>
@@ -269,7 +269,7 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
 
                     {/* Metadata - Only show for custom templates */}
                     {!isPremade && (
-                      <div className="mt-3 pt-3 border-t border-slate-700/50 text-xs text-slate-500">
+                      <div className="mt-3 pt-3 border-t border-[#222222]/50 text-xs text-zinc-600">
                         Created {new Date(template.createdAt).toLocaleDateString('en-US', {
                           month: 'short',
                           day: 'numeric',
@@ -285,10 +285,10 @@ export default function TemplateSelector({ isOpen, onClose, onSelectTemplate }: 
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-slate-700">
+        <div className="p-6 border-t border-[#222222]">
           <button
             onClick={onClose}
-            className="w-full px-4 py-3 rounded-lg bg-slate-700 text-white font-semibold hover:bg-slate-600 transition-all"
+            className="w-full px-4 py-3 rounded-lg bg-[#222222] text-white font-semibold hover:bg-[#333333] transition-all"
           >
             Close
           </button>

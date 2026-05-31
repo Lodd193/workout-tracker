@@ -43,15 +43,15 @@ export default function SetConsistencyAnalysis({
 
   if (!analysis) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur-md text-center">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 backdrop-blur-md text-center">
         <h3 className="text-white font-semibold mb-2">Set-by-Set Consistency</h3>
-        <p className="text-slate-400 text-sm">No data available for this exercise</p>
+        <p className="text-zinc-500 text-sm">No data available for this exercise</p>
       </div>
     )
   }
 
   const ratingColors = {
-    'excellent': { bg: 'bg-emerald-500/20', border: 'border-emerald-500/50', text: 'text-emerald-400' },
+    'excellent': { bg: 'bg-lime-400/20', border: 'border-lime-400/40', text: 'text-lime-400' },
     'good': { bg: 'bg-green-500/20', border: 'border-green-500/50', text: 'text-green-400' },
     'fair': { bg: 'bg-yellow-500/20', border: 'border-yellow-500/50', text: 'text-yellow-400' },
     'needs-improvement': { bg: 'bg-red-500/20', border: 'border-red-500/50', text: 'text-red-400' },
@@ -60,7 +60,7 @@ export default function SetConsistencyAnalysis({
   const colors = ratingColors[analysis.consistency_rating]
 
   return (
-    <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
@@ -72,7 +72,7 @@ export default function SetConsistencyAnalysis({
           </div>
           <div>
             <h2 className="text-xl font-bold text-white">Set-by-Set Consistency</h2>
-            <p className="text-slate-400 text-sm">Analyze performance drop-off across sets</p>
+            <p className="text-zinc-500 text-sm">Analyze performance drop-off across sets</p>
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default function SetConsistencyAnalysis({
         <select
           value={selectedExercise}
           onChange={(e) => onExerciseChange(e.target.value)}
-          className="bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+          className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-lime-400 transition-all"
         >
           {exercises.map((exercise) => (
             <option key={exercise} value={exercise}>
@@ -94,7 +94,7 @@ export default function SetConsistencyAnalysis({
       <div className={`border-2 ${colors.border} ${colors.bg} rounded-xl p-5 mb-6`}>
         <div className="flex items-center justify-between mb-3">
           <div>
-            <div className="text-slate-300 text-sm mb-1">Consistency Rating</div>
+            <div className="text-zinc-300 text-sm mb-1">Consistency Rating</div>
             <div className={`text-2xl font-bold ${colors.text}`}>
               {analysis.consistency_rating.split('-').map(word =>
                 word.charAt(0).toUpperCase() + word.slice(1)
@@ -102,7 +102,7 @@ export default function SetConsistencyAnalysis({
             </div>
           </div>
           <div className="text-right">
-            <div className="text-slate-300 text-sm mb-1">Avg Drop-Off</div>
+            <div className="text-zinc-300 text-sm mb-1">Avg Drop-Off</div>
             <div className={`text-2xl font-bold ${colors.text}`}>
               {analysis.avg_drop_off}%
             </div>
@@ -140,7 +140,7 @@ function SessionCard({
   formatWeight: (kg: number) => string
   isLatest: boolean
 }) {
-  const dropOffColor = session.drop_off_percentage < 10 ? 'text-emerald-400' :
+  const dropOffColor = session.drop_off_percentage < 10 ? 'text-lime-400' :
                        session.drop_off_percentage < 20 ? 'text-yellow-400' : 'text-red-400'
 
   const formattedDate = new Date(session.date).toLocaleDateString('en-US', {
@@ -150,18 +150,18 @@ function SessionCard({
   })
 
   return (
-    <div className={`bg-slate-700/40 border rounded-xl p-4 ${isLatest ? 'border-teal-500/50 ring-2 ring-teal-500/20' : 'border-slate-600'}`}>
+    <div className={`bg-[#222222]/40 border rounded-xl p-4 ${isLatest ? 'border-lime-400/40 ring-2 ring-lime-400/20' : 'border-[#333333]'}`}>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="text-white font-semibold">{formattedDate}</span>
           {isLatest && (
-            <span className="px-2 py-0.5 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full border border-teal-500/30">
+            <span className="px-2 py-0.5 bg-lime-400/20 text-lime-400 text-xs font-semibold rounded-full border border-lime-400/30">
               Latest
             </span>
           )}
         </div>
         <div className="text-right">
-          <div className="text-slate-400 text-xs">Drop-off</div>
+          <div className="text-zinc-500 text-xs">Drop-off</div>
           <div className={`font-bold ${dropOffColor}`}>{session.drop_off_percentage}%</div>
         </div>
       </div>
@@ -180,13 +180,13 @@ function SessionCard({
       </div>
 
       {/* Session Summary */}
-      <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-600">
+      <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#333333]">
         <div className="text-center">
-          <div className="text-slate-400 text-xs mb-1">Avg Weight</div>
+          <div className="text-zinc-500 text-xs mb-1">Avg Weight</div>
           <div className="text-white font-semibold text-sm">{formatWeight(session.avg_weight)}</div>
         </div>
         <div className="text-center">
-          <div className="text-slate-400 text-xs mb-1">Total Volume</div>
+          <div className="text-zinc-500 text-xs mb-1">Total Volume</div>
           <div className="text-white font-semibold text-sm">{session.total_volume}kg</div>
         </div>
       </div>
@@ -205,14 +205,14 @@ function SetBadge({
   isFirst: boolean
   isLast: boolean
 }) {
-  const bgColor = isFirst ? 'bg-teal-500/20 border-teal-500/50' :
-                  isLast ? 'bg-slate-600/30 border-slate-500' : 'bg-slate-700/50 border-slate-600'
+  const bgColor = isFirst ? 'bg-lime-400/20 border-lime-400/40' :
+                  isLast ? 'bg-[#333333]/30 border-[#333333]' : 'bg-[#1A1A1A] border-[#333333]'
 
   return (
     <div className={`rounded-lg p-2 border ${bgColor}`}>
-      <div className="text-xs text-slate-400 mb-1">Set {set.set_number}</div>
+      <div className="text-xs text-zinc-500 mb-1">Set {set.set_number}</div>
       <div className="text-white font-semibold text-sm">{formatWeight(set.weight_kg)}</div>
-      <div className="text-slate-400 text-xs">{set.reps} reps</div>
+      <div className="text-zinc-500 text-xs">{set.reps} reps</div>
     </div>
   )
 }

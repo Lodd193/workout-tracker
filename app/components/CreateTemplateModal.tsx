@@ -102,9 +102,9 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-slideIn">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-slideIn">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-700">
+        <div className="flex items-center justify-between p-6 border-b border-[#222222]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,13 +118,13 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">Create New Template</h2>
-              <p className="text-sm text-slate-400">Build a custom workout routine</p>
+              <p className="text-sm text-zinc-500">Build a custom workout routine</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-[#1A1A1A] hover:bg-[#222222] text-zinc-500 hover:text-white transition-all flex items-center justify-center"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -136,7 +136,7 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Template Name */}
           <div>
-            <label className="block text-sm font-semibold text-slate-300 mb-2">Template Name</label>
+            <label className="block text-sm font-semibold text-zinc-300 mb-2">Template Name</label>
             <input
               type="text"
               value={templateName}
@@ -146,31 +146,31 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
               }}
               placeholder="e.g., Push Day, Pull Day, Leg Day"
               autoFocus
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+              className="w-full bg-[#1A1A1A] border border-[#222222] rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all"
             />
           </div>
 
           {/* Selected Exercises Preview */}
           {selectedExercises.length > 0 && (
-            <div className="bg-purple-500/10 border border-purple-500/30 rounded-xl p-4">
+            <div className="bg-lime-400/10 border border-lime-400/30 rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-purple-400">
+                <h3 className="text-sm font-semibold text-lime-400">
                   Selected ({selectedExercises.length})
                 </h3>
                 <button
                   onClick={() => setSelectedExercises([])}
-                  className="text-xs text-purple-400 hover:text-purple-300 transition-colors"
+                  className="text-xs text-lime-400 hover:text-lime-300 transition-colors"
                 >
                   Clear All
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {selectedExercises.map((ex, idx) => {
-                  const gradientColor = CATEGORY_COLORS[ex.category] || 'from-slate-500 to-slate-600'
+                  const gradientColor = CATEGORY_COLORS[ex.category] || 'from-zinc-600 to-zinc-700'
                   return (
                     <div
                       key={ex.id}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r ${gradientColor} border border-slate-600`}
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r ${gradientColor} border border-[#333333]`}
                     >
                       <span className="text-xs font-bold text-white opacity-60">{idx + 1}</span>
                       <span className="text-xs text-white font-medium">{ex.name}</span>
@@ -192,7 +192,7 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
 
           {/* Exercise Selection */}
           <div>
-            <h3 className="text-sm font-semibold text-slate-300 mb-3">Add Exercises</h3>
+            <h3 className="text-sm font-semibold text-zinc-300 mb-3">Add Exercises</h3>
 
             {/* Search and Filter */}
             <div className="flex gap-2 mb-3">
@@ -201,12 +201,12 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
                 placeholder="Search exercises..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-sm"
+                className="flex-1 bg-[#1A1A1A] border border-[#222222] rounded-lg px-4 py-2 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all text-sm"
               />
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-sm"
+                className="bg-[#1A1A1A] border border-[#222222] rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-transparent transition-all text-sm"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -219,13 +219,13 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
             {/* Exercise List */}
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {filteredExercises.length === 0 ? (
-                <div className="text-center py-8 text-slate-500">
+                <div className="text-center py-8 text-zinc-600">
                   No exercises found
                 </div>
               ) : (
                 filteredExercises.map((exercise) => {
                   const isSelected = isExerciseSelected(exercise.id)
-                  const gradientColor = CATEGORY_COLORS[exercise.category] || 'from-slate-500 to-slate-600'
+                  const gradientColor = CATEGORY_COLORS[exercise.category] || 'from-zinc-600 to-zinc-700'
 
                   return (
                     <button
@@ -233,8 +233,8 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
                       onClick={() => toggleExercise(exercise)}
                       className={`w-full text-left px-4 py-3 rounded-lg border transition-all ${
                         isSelected
-                          ? 'bg-purple-500/20 border-purple-500/50'
-                          : 'bg-slate-800/50 border-slate-700 hover:border-slate-600'
+                          ? 'bg-lime-400/20 border-lime-400/40'
+                          : 'bg-[#1A1A1A] border-[#222222] hover:border-[#333333]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -247,7 +247,7 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
                           </div>
                         </div>
                         {isSelected && (
-                          <svg className="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-5 h-5 text-lime-400" fill="currentColor" viewBox="0 0 20 20">
                             <path
                               fillRule="evenodd"
                               d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -272,11 +272,11 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-slate-700">
+        <div className="p-6 border-t border-[#222222]">
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="flex-1 px-4 py-3 rounded-lg bg-slate-700 text-white font-semibold hover:bg-slate-600 transition-all"
+              className="flex-1 px-4 py-3 rounded-lg bg-[#222222] text-white font-semibold hover:bg-[#333333] transition-all"
             >
               Cancel
             </button>
