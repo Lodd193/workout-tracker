@@ -8,20 +8,10 @@ import { migrateLocalStorageTemplates } from '@/lib/templates'
 import {
   logLogin,
   logLogout,
-  logLoginFailed,
   logSignup,
-  logSignupFailed,
   logPasswordResetRequest,
   logPasswordResetComplete,
 } from '@/lib/audit/auditLog'
-import { clearCSRFToken, regenerateCSRFToken } from '@/lib/csrf'
-import {
-  checkAccountLockout,
-  recordFailedLogin,
-  clearAccountLockout,
-  getLockoutMessage,
-  getWarningMessage,
-} from '@/lib/accountLockout'
 
 interface AuthContextType {
   user: User | null
@@ -128,13 +118,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = async (email: string, password: string) => {
     logger.debug('[Auth] Attempting sign in for:', email)
 
-    // Check if account is locked before attempting login
-    const lockoutStatus = await checkAccountLockout(email)
-    if (lockoutStatus.isLocked) {
-      logger.debug('[Auth] Account is locked:', email)
-      return { error: getLockoutMessage(lockoutStatus) }
-    }
-
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -144,39 +127,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (error) {
       logger.error('[Auth] Sign in error:', error.message)
-      // Log failed login attempt (don't await to avoid blocking)
-      logLoginFailed(email, error.message)
-
-      // Record failed attempt for lockout tracking
-      const lockoutResult = await recordFailedLogin(email)
-
-      // Build error message with lockout warning if applicable
-      let errorMessage = error.message
-      if (lockoutResult.isLocked) {
-        errorMessage = getLockoutMessage({
-          ...lockoutResult,
-          minutesRemaining: 60, // Default to 60 mins for fresh lockout
-        })
-      } else {
-        const warning = getWarningMessage(lockoutResult.attempts)
-        if (warning) {
-          errorMessage = `${error.message}. ${warning}`
-        }
-      }
-
-      return { error: errorMessage }
+      return { error: error.message }
     }
 
     // Log successful login
     if (data.user) {
       logLogin(data.user.id, email)
     }
-
-    // Clear any lockout status on successful login
-    await clearAccountLockout(email)
-
-    // Regenerate CSRF token on successful login
-    regenerateCSRFToken()
 
     logger.debug('[Auth] Sign in successful!')
     return {}
@@ -194,8 +151,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (error) {
       logger.error('[Auth] Sign up error:', error.message)
-      // Log failed signup attempt
-      logSignupFailed(email, error.message)
       return { error: error.message }
     }
 
@@ -214,8 +169,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (user) {
       logLogout(user.id)
     }
-    // Clear CSRF token on logout
-    clearCSRFToken()
     await supabase.auth.signOut()
   }
 

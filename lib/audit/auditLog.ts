@@ -75,20 +75,6 @@ export async function logLogout(userId: string): Promise<void> {
 }
 
 /**
- * Log a failed login attempt
- */
-export async function logLoginFailed(email: string, reason?: string): Promise<void> {
-  await logAuditEvent({
-    action: 'login_failed',
-    resource: 'auth',
-    metadata: {
-      email,
-      reason: reason || 'invalid_credentials',
-    },
-  })
-}
-
-/**
  * Log a successful signup
  */
 export async function logSignup(userId: string, email: string): Promise<void> {
@@ -97,17 +83,6 @@ export async function logSignup(userId: string, email: string): Promise<void> {
     resource: 'auth',
     userId,
     metadata: { email },
-  })
-}
-
-/**
- * Log a failed signup attempt
- */
-export async function logSignupFailed(email: string, reason: string): Promise<void> {
-  await logAuditEvent({
-    action: 'signup_failed',
-    resource: 'auth',
-    metadata: { email, reason },
   })
 }
 
