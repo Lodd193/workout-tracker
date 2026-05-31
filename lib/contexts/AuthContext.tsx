@@ -5,13 +5,6 @@ import { User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import { logger } from '@/lib/logger'
 import { migrateLocalStorageTemplates } from '@/lib/templates'
-import {
-  logLogin,
-  logLogout,
-  logSignup,
-  logPasswordResetRequest,
-  logPasswordResetComplete,
-} from '@/lib/audit/auditLog'
 
 interface AuthContextType {
   user: User | null
@@ -130,11 +123,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error.message }
     }
 
-    // Log successful login
-    if (data.user) {
-      logLogin(data.user.id, email)
-    }
-
     logger.debug('[Auth] Sign in successful!')
     return {}
   }
@@ -154,21 +142,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error.message }
     }
 
-    // Log successful signup
-    if (data.user) {
-      logSignup(data.user.id, email)
-    }
-
     logger.debug('[Auth] Sign up successful!')
     return {}
   }
 
   const signOut = async () => {
     logger.debug('[Auth] Signing out...')
-    // Log logout before signing out (while we still have user context)
-    if (user) {
-      logLogout(user.id)
-    }
     await supabase.auth.signOut()
   }
 
@@ -188,9 +167,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error.message }
     }
 
-    // Log password reset request
-    logPasswordResetRequest(email)
-
     logger.debug('[Auth] Password reset email sent successfully')
     return {}
   }
@@ -203,11 +179,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) {
       logger.error('[Auth] Password update error:', error.message)
       return { error: error.message }
-    }
-
-    // Log successful password update
-    if (user) {
-      logPasswordResetComplete(user.id)
     }
 
     logger.debug('[Auth] Password updated successfully')

@@ -71,15 +71,6 @@ vi.mock('@/lib/templates', () => ({
   migrateLocalStorageTemplates: vi.fn().mockResolvedValue(0),
 }))
 
-// Mock the audit log module
-vi.mock('@/lib/audit/auditLog', () => ({
-  logLogin: vi.fn(),
-  logLogout: vi.fn(),
-  logSignup: vi.fn(),
-  logPasswordResetRequest: vi.fn(),
-  logPasswordResetComplete: vi.fn(),
-}))
-
 // Import after mocks are set up
 import { AuthProvider, useAuth } from '@/lib/contexts/AuthContext'
 
