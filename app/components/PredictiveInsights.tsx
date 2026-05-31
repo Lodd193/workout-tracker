@@ -270,8 +270,8 @@ function MilestoneCard({
     <div className="bg-[#222222]/40 border border-[#333333] rounded-xl p-4 hover:border-lime-400/40 transition-all">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm">#{rank}</span>
+          <div className="w-8 h-8 bg-lime-400 rounded-lg flex items-center justify-center">
+            <span className="text-black font-bold text-sm">#{rank}</span>
           </div>
           <div>
             <h4 className="text-white font-semibold text-sm">{milestone.exercise_name}</h4>
@@ -284,7 +284,7 @@ function MilestoneCard({
       <div className="mb-3">
         <div className="h-2 bg-[#1A1A1A] rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500"
+            className="h-full bg-lime-400 transition-all duration-500"
             style={{ width: `${Math.min(progress, 100)}%` }}
           />
         </div>

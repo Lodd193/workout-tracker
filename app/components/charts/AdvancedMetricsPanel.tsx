@@ -53,7 +53,7 @@ export default function AdvancedMetricsPanel({
 
   if (loading) {
     return (
-      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md h-64 animate-pulse">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 h-64 animate-pulse">
         <div className="h-full bg-[#1A1A1A] rounded-lg"></div>
       </div>
     )
@@ -71,7 +71,7 @@ export default function AdvancedMetricsPanel({
         <select
           value={selectedExercise}
           onChange={(e) => onExerciseChange(e.target.value)}
-          className="bg-[#222222] border border-[#333333] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="bg-[#222222] border border-[#333333] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-lime-400"
         >
           {exercises.map((exercise) => (
             <option key={exercise} value={exercise}>
@@ -84,25 +84,25 @@ export default function AdvancedMetricsPanel({
       {oneRMHistory.length > 0 ? (
         <div className="space-y-6">
           {/* 1RM Card */}
-          <div className="bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 rounded-xl p-5">
+          <div className="bg-lime-400/10 border border-lime-400/30 rounded-xl p-5">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-lime-400 rounded-lg flex items-center justify-center">
+                <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
               <div>
-                <div className="text-sm text-emerald-400 font-semibold">Estimated 1 Rep Max</div>
+                <div className="text-sm text-lime-400 font-semibold">Estimated 1 Rep Max</div>
                 <div className="text-3xl font-bold text-white">{current1RM} kg</div>
               </div>
             </div>
             <div className="text-sm text-zinc-300">
               Based on: {oneRMHistory[oneRMHistory.length - 1].actualWeight}kg × {oneRMHistory[oneRMHistory.length - 1].actualReps} reps
             </div>
-            <div className="mt-3 pt-3 border-t border-emerald-500/20">
+            <div className="mt-3 pt-3 border-t border-lime-400/20">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-zinc-500">All-time gain:</span>
-                <span className={`font-bold ${allTimeGain > 0 ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                <span className={`font-bold ${allTimeGain > 0 ? 'text-lime-400' : 'text-zinc-500'}`}>
                   {allTimeGain > 0 ? '+' : ''}{allTimeGain.toFixed(1)}kg ({allTimePercentage > 0 ? '+' : ''}{allTimePercentage.toFixed(1)}%)
                 </span>
               </div>
@@ -140,7 +140,7 @@ export default function AdvancedMetricsPanel({
           {progress30Days && (
             <div className={`rounded-lg p-4 ${
               progress30Days.trend === 'Gaining'
-                ? 'bg-emerald-500/10 border border-emerald-500/30'
+                ? 'bg-lime-400/10 border border-lime-400/30'
                 : progress30Days.trend === 'Declining'
                 ? 'bg-red-500/10 border border-red-500/30'
                 : 'bg-[#1A1A1A] border border-[#333333]'
@@ -152,7 +152,7 @@ export default function AdvancedMetricsPanel({
                 <div>
                   <div className={`font-semibold ${
                     progress30Days.trend === 'Gaining'
-                      ? 'text-emerald-400'
+                      ? 'text-lime-400'
                       : progress30Days.trend === 'Declining'
                       ? 'text-red-400'
                       : 'text-zinc-500'
@@ -190,12 +190,12 @@ function ProgressCard({ label, metrics, icon }: { label: string; metrics: Progre
         {label}
       </div>
       <div className={`text-2xl font-bold mb-1 ${
-        metrics.absolute > 0 ? 'text-emerald-400' : metrics.absolute < 0 ? 'text-red-400' : 'text-zinc-500'
+        metrics.absolute > 0 ? 'text-lime-400' : metrics.absolute < 0 ? 'text-red-400' : 'text-zinc-500'
       }`}>
         {metrics.absolute > 0 ? '+' : ''}{metrics.absolute}kg
       </div>
       <div className={`text-sm ${
-        metrics.percentage > 0 ? 'text-emerald-400' : metrics.percentage < 0 ? 'text-red-400' : 'text-zinc-500'
+        metrics.percentage > 0 ? 'text-lime-400' : metrics.percentage < 0 ? 'text-red-400' : 'text-zinc-500'
       }`}>
         {metrics.percentage > 0 ? '+' : ''}{metrics.percentage}%
       </div>

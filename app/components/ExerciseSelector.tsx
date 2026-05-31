@@ -160,12 +160,12 @@ export default function ExerciseSelector({ isOpen, onClose, onSelectExercise }: 
           {/* Create New Exercise Button */}
           <button
             onClick={() => setShowCreateModal(true)}
-            className="w-full bg-gradient-to-r from-purple-500/10 to-pink-500/10 hover:from-purple-500/20 hover:to-pink-500/20
+            className="w-full bg-lime-400/5 hover:bg-lime-400/10
                        border border-lime-400/30 hover:border-lime-400/40 rounded-lg p-3 transition-all duration-200
                        flex items-center gap-3 group mb-3"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 rounded-full bg-lime-400 flex items-center justify-center">
+              <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
             </div>

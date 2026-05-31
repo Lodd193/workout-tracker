@@ -106,8 +106,8 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-[#222222]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-10 h-10 bg-lime-400 rounded-lg flex items-center justify-center">
+              <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -283,7 +283,7 @@ export default function CreateTemplateModal({ isOpen, onClose, onSaved }: Create
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex-1 px-4 py-3 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold hover:from-purple-400 hover:to-pink-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex-1 px-4 py-3 rounded-lg bg-lime-400 text-black font-semibold hover:bg-lime-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {saving ? 'Creating...' : 'Create Template'}
             </button>

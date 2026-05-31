@@ -105,7 +105,7 @@ describe('EmptyState', () => {
     expect(screen.getByText('Learn More')).toBeInTheDocument()
   })
 
-  it('renders primary variant action button with gradient styling', () => {
+  it('renders primary variant action button with lime styling', () => {
     render(
       <EmptyState
         icon={mockIcon}
@@ -116,10 +116,10 @@ describe('EmptyState', () => {
     )
 
     const button = screen.getByText('Add Workout')
-    expect(button.className).toContain('emerald')
+    expect(button.className).toContain('lime')
   })
 
-  it('renders secondary variant action button with slate styling', () => {
+  it('renders secondary variant action button with neutral surface styling', () => {
     render(
       <EmptyState
         icon={mockIcon}
@@ -130,7 +130,7 @@ describe('EmptyState', () => {
     )
 
     const button = screen.getByText('Add Workout')
-    expect(button.className).toContain('slate')
+    expect(button.className).toContain('#1A1A1A')
   })
 
   it('has accessible structure with heading', () => {

@@ -55,10 +55,10 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
   const getIntensityColor = (intensity: number | null) => {
     if (intensity === null) return 'bg-[#1A1A1A]'
     if (intensity === 0) return 'bg-[#1A1A1A]'
-    if (intensity === 1) return 'bg-emerald-500/30'
-    if (intensity === 2) return 'bg-emerald-500/50'
-    if (intensity === 3) return 'bg-emerald-500/70'
-    return 'bg-emerald-500'
+    if (intensity === 1) return 'bg-lime-400/20'
+    if (intensity === 2) return 'bg-lime-400/40'
+    if (intensity === 3) return 'bg-lime-400/70'
+    return 'bg-lime-400'
   }
 
   return (
@@ -104,7 +104,7 @@ export default function WorkoutFrequencyHeatmap({ data }: WorkoutFrequencyHeatma
                       <div
                         key={dayIdx}
                         className={`w-3 h-3 rounded-sm ${getIntensityColor(intensity)}
-                                   hover:ring-2 hover:ring-emerald-400 transition-all cursor-pointer
+                                   hover:ring-2 hover:ring-lime-400 transition-all cursor-pointer
                                    ${isTodayDate ? 'ring-2 ring-cyan-400' : ''}`}
                         title={`${formatDateForTooltip(day.date)}: ${day.data?.exerciseCount || 0} exercises, ${day.data?.totalSets || 0} sets`}
                       />

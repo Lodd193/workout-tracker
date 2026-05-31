@@ -43,7 +43,7 @@ export default function VolumeLoadTrendChart({
 
   if (data.length === 0) {
     return (
-      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 backdrop-blur-md text-center">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-8 text-center">
         <h3 className="text-white font-semibold mb-2">Volume Load Trends</h3>
         <p className="text-zinc-500 text-sm">No data available for this exercise</p>
       </div>
@@ -63,8 +63,8 @@ export default function VolumeLoadTrendChart({
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center">
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-10 h-10 bg-lime-400 rounded-xl flex items-center justify-center">
+            <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                 d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
             </svg>
@@ -80,7 +80,7 @@ export default function VolumeLoadTrendChart({
           <select
             value={daysBack}
             onChange={(e) => setDaysBack(Number(e.target.value))}
-            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-lime-400 transition-all"
           >
             <option value={30}>Last 30 Days</option>
             <option value={60}>Last 60 Days</option>
@@ -91,7 +91,7 @@ export default function VolumeLoadTrendChart({
           <select
             value={selectedExercise}
             onChange={(e) => onExerciseChange(e.target.value)}
-            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            className="bg-[#222222] border border-[#333333] rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-lime-400 transition-all"
           >
             {exercises.map((exercise) => (
               <option key={exercise} value={exercise}>
@@ -108,35 +108,35 @@ export default function VolumeLoadTrendChart({
           <AreaChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
             <defs>
               <linearGradient id="volumeGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                <stop offset="5%" stopColor="#a3e635" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="#a3e635" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" opacity={0.3} />
             <XAxis
               dataKey="displayDate"
-              stroke="#94a3b8"
-              tick={{ fill: '#94a3b8', fontSize: 12 }}
+              stroke="#52525b"
+              tick={{ fill: '#52525b', fontSize: 12 }}
               angle={-45}
               textAnchor="end"
               height={80}
             />
             <YAxis
-              stroke="#94a3b8"
-              tick={{ fill: '#94a3b8', fontSize: 12 }}
+              stroke="#52525b"
+              tick={{ fill: '#52525b', fontSize: 12 }}
               label={{
                 value: 'Volume (kg)',
                 angle: -90,
                 position: 'insideLeft',
-                style: { fill: '#94a3b8', fontSize: 12 }
+                style: { fill: '#52525b', fontSize: 12 }
               }}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#1e293b',
-                border: '1px solid #475569',
+                backgroundColor: '#0a0a0a',
+                border: '1px solid #222222',
                 borderRadius: '8px',
-                color: '#f1f5f9',
+                color: '#e4e4e7',
               }}
               formatter={(value: number | undefined, name: string | undefined, props: any) => {
                 const point = props.payload
@@ -154,7 +154,7 @@ export default function VolumeLoadTrendChart({
             <Area
               type="monotone"
               dataKey="total_volume"
-              stroke="#3b82f6"
+              stroke="#a3e635"
               strokeWidth={2}
               fill="url(#volumeGradient)"
             />

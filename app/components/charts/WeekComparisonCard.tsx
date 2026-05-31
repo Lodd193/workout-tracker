@@ -25,7 +25,7 @@ export default function WeekComparisonCard() {
 
   if (loading) {
     return (
-      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 backdrop-blur-md h-96 animate-pulse">
+      <div className="bg-[#111111] border border-[#222222] rounded-2xl p-6 h-96 animate-pulse">
         <div className="h-full bg-[#1A1A1A] rounded-lg"></div>
       </div>
     )
@@ -76,8 +76,8 @@ export default function WeekComparisonCard() {
 
       {/* Week Dates */}
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="text-center p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg">
-          <div className="text-sm text-emerald-400 font-semibold mb-1">This Period</div>
+        <div className="text-center p-3 bg-lime-400/10 border border-lime-400/30 rounded-lg">
+          <div className="text-sm text-lime-400 font-semibold mb-1">This Period</div>
           <div className="text-white text-sm">
             {formatDate(comparison.thisWeek.startDate)} - {formatDate(comparison.thisWeek.endDate)}
           </div>
@@ -133,13 +133,13 @@ export default function WeekComparisonCard() {
             {comparison.bestImprovements.map((improvement, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg"
+                className="flex items-center justify-between p-3 bg-lime-400/10 border border-lime-400/30 rounded-lg"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'}</span>
                   <span className="text-white font-medium">{improvement.exercise}</span>
                 </div>
-                <div className="text-emerald-400 font-bold">
+                <div className="text-lime-400 font-bold">
                   +{improvement.change}kg ({improvement.percentage > 0 ? '+' : ''}{improvement.percentage}%)
                 </div>
               </div>
@@ -207,7 +207,7 @@ function MetricCard({
         <div className="text-zinc-600 text-sm">vs {previous}</div>
       </div>
       <div className={`text-sm font-medium flex items-center gap-1 ${
-        isNeutral ? 'text-zinc-500' : isPositive ? 'text-emerald-400' : 'text-red-400'
+        isNeutral ? 'text-zinc-500' : isPositive ? 'text-lime-400' : 'text-red-400'
       }`}>
         {!isNeutral && (
           <span>{isPositive ? '↗' : '↘'}</span>
