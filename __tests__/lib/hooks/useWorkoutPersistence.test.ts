@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 
 // Mock supabase before importing the module
@@ -169,9 +169,11 @@ describe('useWorkoutPersistence', () => {
         id: '1',
         name: 'Push Day',
         exercises: [
-          { exerciseId: 'bench-press', name: 'Bench Press', category: 'chest' },
+          { exerciseId: 'bench-press', name: 'Bench Press', category: 'chest_upper' },
           { exerciseId: 'shoulder-press', name: 'Shoulder Press', category: 'shoulders' },
         ],
+        createdAt: '2026-01-25T12:00:00.000Z',
+        updatedAt: '2026-01-25T12:00:00.000Z',
       }
 
       const { result } = renderHook(() =>
@@ -198,7 +200,9 @@ describe('useWorkoutPersistence', () => {
       const template: WorkoutTemplate = {
         id: '1',
         name: 'Push Day',
-        exercises: [{ exerciseId: 'bench-press', name: 'Bench Press', category: 'chest' }],
+        exercises: [{ exerciseId: 'bench-press', name: 'Bench Press', category: 'chest_upper' }],
+        createdAt: '2026-01-25T12:00:00.000Z',
+        updatedAt: '2026-01-25T12:00:00.000Z',
       }
 
       const { result } = renderHook(() =>
@@ -219,7 +223,7 @@ describe('useWorkoutPersistence', () => {
         id: '1',
         exerciseId: 'bench-press',
         name: 'Bench Press',
-        category: 'chest',
+        category: 'chest_upper',
         sets: [
           { weight: '100', reps: '8' },
           { weight: '100', reps: '8' },
@@ -354,7 +358,7 @@ describe('useWorkoutPersistence', () => {
           id: '1',
           exerciseId: 'bench-press',
           name: 'Bench Press',
-          category: 'chest',
+          category: 'chest_upper',
           sets: [
             { weight: '-50', reps: '8' },
             { weight: '', reps: '' },

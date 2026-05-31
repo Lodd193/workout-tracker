@@ -293,8 +293,12 @@ describe('validateDate', () => {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
+  // Format using LOCAL components — validateDate parses dates in local time, so a
+  // UTC-based toISOString() here would shift the date and make these tests flaky
+  // in non-UTC timezones.
   const formatDate = (date: Date): string => {
-    return date.toISOString().split('T')[0]
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
   }
 
   it('accepts valid date string', () => {

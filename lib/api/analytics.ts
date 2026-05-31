@@ -6,7 +6,7 @@ import {
   WorkoutDayData,
   AnalyticsSummary,
 } from '@/lib/types'
-import { formatDateForChart, daysBetween, toISODateString } from '@/lib/utils/dateFormat'
+import { formatDateForChart, daysBetween, toISODateString, parseLocalDate } from '@/lib/utils/dateFormat'
 
 // ============ FETCH ALL WORKOUT LOGS ============
 export async function fetchAllWorkoutLogs(): Promise<WorkoutLog[]> {
@@ -186,9 +186,8 @@ function calculateStreaks(sortedDates: string[]): { current: number; longest: nu
   let tempStreak = 1
 
   for (let i = 1; i < sortedDates.length; i++) {
-    const prevDate = new Date(sortedDates[i - 1])
-    const currDate = new Date(sortedDates[i])
-    const dayDiff = Math.floor((currDate.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24))
+    // Local-calendar day difference between consecutive workout dates.
+    const dayDiff = daysBetween(sortedDates[i - 1], sortedDates[i])
 
     if (dayDiff === 1) {
       tempStreak++
@@ -199,9 +198,7 @@ function calculateStreaks(sortedDates: string[]): { current: number; longest: nu
   }
 
   // Check if current streak is active (last workout was yesterday or today)
-  const lastDate = new Date(sortedDates[sortedDates.length - 1])
-  const today = new Date()
-  const daysSinceLastWorkout = Math.floor((today.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24))
+  const daysSinceLastWorkout = daysBetween(sortedDates[sortedDates.length - 1], new Date())
 
   const currentStreak = daysSinceLastWorkout <= 1 ? tempStreak : 0
 
@@ -621,6 +618,7 @@ export interface WeekComparison {
 
 export async function fetchWeekComparison(weekOffset: number = 0): Promise<WeekComparison> {
   const today = new Date()
+  today.setHours(0, 0, 0, 0) // local midnight, so week boundaries are date-aligned
 
   // Calculate week start/end (Sunday to Saturday)
   const thisWeekEnd = new Date(today)
@@ -636,12 +634,12 @@ export async function fetchWeekComparison(weekOffset: number = 0): Promise<WeekC
   const logs = await fetchAllWorkoutLogs()
 
   const thisWeekLogs = logs.filter((log) => {
-    const logDate = new Date(log.date)
+    const logDate = parseLocalDate(log.date)
     return logDate >= thisWeekStart && logDate <= thisWeekEnd
   })
 
   const lastWeekLogs = logs.filter((log) => {
-    const logDate = new Date(log.date)
+    const logDate = parseLocalDate(log.date)
     return logDate >= lastWeekStart && logDate <= lastWeekEnd
   })
 
