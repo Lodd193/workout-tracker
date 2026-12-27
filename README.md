@@ -323,10 +323,6 @@ Contributions, issues, and feature requests are welcome!
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
 - [TypeScript](https://www.typescriptlang.org/) - Type safety
 
-## 🙏 Acknowledgments
-
-Built with assistance from Claude Code - Anthropic's official CLI for Claude.
-
 ---
 
 **Start tracking your fitness journey today!** 🏋️‍♂️💪
